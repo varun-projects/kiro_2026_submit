@@ -4,6 +4,8 @@ A heat-vulnerability map that turns policy sliders into a PDF brief on each city
 
 **Kiroween 2026, Frankenstein category.** Climate reanalysis, census vulnerability and OpenStreetMap data stitched onto one H3 hexagon grid, a Deck.gl 3D map, a LangGraph workflow, a per-department mock mail service, LangChain prompts run by Kiro CLI, and a retrieval playbook from EU / WHO Europe guidance.
 
+**Live demo:** https://kirohack-initialwork-gis-hvi-city-b.vercel.app/
+
 ![Same city, three policy settings](presentation/figures/fig_weights_compare.png)
 
 ## The problem
@@ -12,22 +14,37 @@ Heat is among the deadliest weather hazards, and its harm is uneven. Two streets
 
 ## Quickstart
 
+### Hosted demo
+
+Open https://kirohack-initialwork-gis-hvi-city-b.vercel.app/ in a browser. It is built from the [`vercel/`](vercel/) folder (Vercel Root Directory `vercel`). Differences from the local app: no review-before-sending step, and the mailboxes reset when Vercel recycles the server. See [`EXECUTION_INSTRUCTIONS.md`](EXECUTION_INSTRUCTIONS.md#option-a3-hosted-demo-on-vercel).
+
+### Run locally
+
 ```
 cd local_app
 pip install -r requirements.txt
-python app.py                       # open http://127.0.0.1:8000
+python app.py                       # then open the address it prints (port 8000)
 ```
 
-LangGraph engine with the per-department mail API:
+LangGraph engine with the per-department mail API (adds review before sending):
 
 ```
 $env:BRIEF_ENGINE = "workflow"      # PowerShell (bash: export BRIEF_ENGINE=workflow)
-python app.py                       # mail API on http://127.0.0.1:8025/api/mail
+python app.py                       # also starts the mail API on port 8025
 ```
 
-Hosted demo: the `vercel/` folder deploys to Vercel as-is (Root Directory `vercel`); see [`EXECUTION_INSTRUCTIONS.md`](EXECUTION_INSTRUCTIONS.md#option-a3-hosted-demo-on-vercel).
+### Use it
 
-Move the sliders, click a hexagon to see its playbook, then click **Send to Officials**. Delivered briefs are at http://127.0.0.1:8000/mailbox. The map loads its libraries and tiles from CDNs, so it needs internet access. Full instructions, including Colab: [`EXECUTION_INSTRUCTIONS.md`](EXECUTION_INSTRUCTIONS.md).
+Paths below are relative to the site address, the hosted URL or the local one.
+
+| Path | What |
+|---|---|
+| `/` | the 3D map: move the sliders, click a hexagon to see its playbook, click **Send to Officials** |
+| `/mailbox` | the delivered briefs, one mailbox per department |
+| `/api/playbook`, `/api/send-brief` | the JSON API the map uses (POST) |
+| `/api/mail/fire`, `/api/mail/water`, `/api/mail/medical` | the mock mail API (local app, port 8025; needs tokens) |
+
+The map loads its libraries and tiles from CDNs, so it needs internet access. Full instructions, including Colab: [`EXECUTION_INSTRUCTIONS.md`](EXECUTION_INSTRUCTIONS.md).
 
 ## Features
 
@@ -51,7 +68,7 @@ Move the sliders, click a hexagon to see its playbook, then click **Send to Offi
                                         \--Bearer--> mock mail API: /api/mail/fire | /water | /medical
 ```
 
-All servers use the Python standard library and listen on 127.0.0.1 only. Flowcharts of the blocks, the data flow, the LangGraph workflow and one send request: [`docs/architecture.md`](docs/architecture.md).
+All servers use the Python standard library and accept connections from the same machine only. Flowcharts of the blocks, the data flow, the LangGraph workflow and one send request: [`docs/architecture.md`](docs/architecture.md).
 
 ## Tests
 

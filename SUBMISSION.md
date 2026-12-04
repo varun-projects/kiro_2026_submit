@@ -30,7 +30,7 @@ Features:
 ## Links
 
 - Code: https://github.com/varun-projects/kiro_2026_submit (branch `main`)
-- Running app: `[FILL IN: Vercel URL]`. Deploy the `vercel/` folder (Root Directory `vercel`); see `EXECUTION_INSTRUCTIONS.md`, "Option A3". The full feature set (including review before sending and Kiro CLI cover notes) runs locally with `python app.py`.
+- Running app: https://kirohack-initialwork-gis-hvi-city-b.vercel.app/. Built from the `vercel/` folder (Root Directory `vercel`); see `EXECUTION_INSTRUCTIONS.md`, "Option A3". The full feature set (including review before sending and Kiro CLI cover notes) runs locally with `python app.py`.
 - Demo video (under 3 minutes, public on YouTube): `[FILL IN: URL]`. A shot-by-shot script is in `presentation/narrative.md` ("Live demo").
 
 ## How to run
