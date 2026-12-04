@@ -190,7 +190,7 @@ Each file holds `cells`, and each cell has `h3`, `scores` (`exposure`, `sensitiv
 
 ## 7. Policy rules to follow when choosing weights
 
-From `hvi_weighting_policy_directive_markdown.md`:
+From `supplementary/hvi_weighting_policy_directive_markdown.md`:
 1. In emergency heatwave runs, keep Social Vulnerability at 15% or more.
 2. Check the rank change against the 34/33/33 baseline before finalizing a list. Every PDF includes this column.
 3. Do not use an emergency weight set to allocate multi-year capital funds. Run a separate canopy or equity plan.

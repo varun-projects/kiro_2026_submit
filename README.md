@@ -85,7 +85,7 @@ With the app running: `python test_app.py 8000`, `python mail_api/check_live.py`
 | `presentation/` | Beamer slides, narration, figures |
 | `docs/how-kiro-was-used.md` | how Kiro was used |
 | `SUBMISSION.md` | Devpost text, disclosures, third-party terms |
-| root `*.ipynb`, `*.py` | earlier notebook versions (pre-existing work) |
+| `supplementary/` | earlier notebook versions and `.py` exports (pre-existing work), the weighting policy document, hackathon rules |
 
 ## How Kiro was used
 

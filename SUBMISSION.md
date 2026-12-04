@@ -50,7 +50,7 @@ See `docs/how-kiro-was-used.md`.
 
 ## Pre-existing work (disclosure)
 
-- The original Colab notebooks (`frankenstein_hvi_colab*.ipynb`, `*_direct_3d*.ipynb`, the `.py` exports) and the weighting policy document (`hvi_weighting_policy_directive_*`) were written by the author between 26 and 28 November 2026, before the Kiro work in this repo. The notebook in `pass_to_Kiro/` is that starting point. `[FILL IN: confirm these dates fall inside the Submission Period, or state that this part is pre-existing.]`
+- The original Colab notebooks (`supplementary/frankenstein_hvi_colab*.ipynb`, `supplementary/*_direct_3d*.ipynb`, the `.py` exports) and the weighting policy document (`supplementary/hvi_weighting_policy_directive_*`) were written by the author between 26 and 28 November 2026, before the Kiro work in this repo. The notebook in `pass_to_Kiro/` is that starting point. `[FILL IN: confirm these dates fall inside the Submission Period, or state that this part is pre-existing.]`
 - Everything else was built with Kiro on 2–4 December 2026: notebook Sections 5 and 6, `europe_edition/`, `local_app/` (app, workflow, mail API, LLM, RAG, tests), `presentation/`, `.kiro/`, and the docs.
 
 ## Third-party components and data

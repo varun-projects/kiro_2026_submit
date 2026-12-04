@@ -3,7 +3,8 @@
 ```
 app_submssion_gis/
   EXECUTION_INSTRUCTIONS.md      how to run everything
-  hvi_weighting_policy_directive_markdown.md   policy rules for slider weights
+  supplementary/                 earlier notebook versions, .py exports, the weighting policy
+                                 (hvi_weighting_policy_directive_*), hackathon rules and examples
   pass_to_Kiro/                  original v4 notebook (Baltimore, Richmond) + Section 5 Kiro Query
     IMPLEMENTATION.md            design of the Kiro query / PDF / mail feature
     support_files/               helper and test scripts (do not delete)

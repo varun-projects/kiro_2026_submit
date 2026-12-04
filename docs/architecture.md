@@ -174,7 +174,7 @@ flowchart TD
 | Hexagon grid | H3 resolution 8 (~0.74 km²) or 9 (~0.105 km²) | H3 library | generated around each city centre: 127 cells (res 8), 271 (res 9) |
 | Cities | Paris (r8, r9), Madrid (r8), Athens (r8); US notebook: Baltimore, Richmond | `index.json` | Madrid +2.5 °C, Athens +3.0 °C offset |
 | SOP passages | 23 paraphrased passages with triggers, action templates and source ids | WHO Europe 2008, 2011, 2021; WHO 2026; ERC 2021; EU 112 | `local_app/rag/corpus/` |
-| Policy weights | three sliders 0 to 100, normalized | the planner, guided by `hvi_weighting_policy_directive_markdown.md` | presets 34/33/33, 80/10/10, 10/80/10, 10/10/80 |
+| Policy weights | three sliders 0 to 100, normalized | the planner, guided by `supplementary/hvi_weighting_policy_directive_markdown.md` | presets 34/33/33, 80/10/10, 10/80/10, 10/10/80 |
 
 ## 3. The LangGraph workflow
 

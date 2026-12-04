@@ -1,6 +1,6 @@
 # HVI weighting policy (summary)
 
-Source: `hvi_weighting_policy_directive_markdown.md` (policy HVI-POL-2026-01). Follow it when adding presets, defaults, warnings or export text.
+Source: `supplementary/hvi_weighting_policy_directive_markdown.md` (policy HVI-POL-2026-01). Follow it when adding presets, defaults, warnings or export text.
 
 ## Regimes (Climate / SVI / Morphology)
 | Regime | Split | Horizon |

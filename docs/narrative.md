@@ -88,7 +88,7 @@ The important point is that the weights are not a technical setting. They are a 
 **Say:**
 Nothing about the data changes. What changes is who comes first. Watch the list under **4. Top Hotspots** reorder.
 
-**Note:** the policy document is `hvi_weighting_policy_directive_markdown.md`. Its four guardrails: Social Vulnerability at least 15 % in emergency runs; compare every list with the 34/33/33 baseline; do not use emergency weights for multi-year capital money; every export shows the weights, resolution and time.
+**Note:** the policy document is `supplementary/hvi_weighting_policy_directive_markdown.md`. Its four guardrails: Social Vulnerability at least 15 % in emergency runs; compare every list with the 34/33/33 baseline; do not use emergency weights for multi-year capital money; every export shows the weights, resolution and time.
 
 ---
 

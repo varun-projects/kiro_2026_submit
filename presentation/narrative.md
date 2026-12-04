@@ -95,7 +95,7 @@ So the project comes with a policy, written as a municipal directive. It defines
 And it sets four guardrails. During an emergency, social vulnerability must stay at fifteen percent or more, so vulnerable people are not dropped just because their street is a degree cooler. Every list must be compared to the baseline. Emergency weights must not be used to hand out five-year capital money. And every exported brief must show the exact weights, resolution and time.
 
 **Background:**
-- Source: `hvi_weighting_policy_directive_markdown.md` (policy HVI-POL-2026-01), summarized in `.kiro/steering/hvi-policy.md`.
+- Source: `supplementary/hvi_weighting_policy_directive_markdown.md` (policy HVI-POL-2026-01), summarized in `.kiro/steering/hvi-policy.md`.
 - What the code enforces today: guardrail 2 (rank-change column in every brief), guardrail 4 (normalized weights, resolution and UTC time in workflow briefs), guardrail 1 as a **warning** in the workflow engine (PDF, email and dialog). Guardrail 3 is not enforced yet. Say so if asked.
 - Known gap you can mention yourself: the built-in `heatwave` preset is 80/10/10, which is below the 15 % floor, so it always triggers the warning.
 
@@ -342,4 +342,4 @@ The policy does. The directive fixes ranges per regime and guardrails, and every
 - CDC/ATSDR Social Vulnerability Index (published on atsdr.cdc.gov).
 - H3 hexagonal hierarchical geospatial indexing system: https://h3geo.org
 - OpenStreetMap: https://www.openstreetmap.org
-- Project policy: `hvi_weighting_policy_directive_markdown.md` (HVI-POL-2026-01).
+- Project policy: `supplementary/hvi_weighting_policy_directive_markdown.md` (HVI-POL-2026-01).
