@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Code quality review on save",
+      "trigger": "PostFileSave",
+      "description": "After a Python or notebook file is saved, review correctness, readability and consistency with the project's conventions.",
+      "matcher": "\\.(py|ipynb)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A source file was just saved. Review the changed file only (read it first) for code quality. Check for: logic errors and unhandled edge cases (empty data, zero weights, missing keys); duplicated logic that already exists in generated/kiro_core.py or the notebook Section 5 cell; functions that are too long or unclear names; inconsistent behaviour between the notebook cell and local_app/generated/kiro_core.py; broad except clauses that hide errors; unused imports and dead code; missing input validation on public functions; formulas that differ from the map's JavaScript (getLeadDept, estimateHexBudget, scoring). Follow the conventions in .kiro/steering. Report at most five findings, most important first, each with file, line and a concrete fix. If clean, say 'Code quality review: no findings' in one line and stop. Do not edit files unless the user asks."
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+h3
+reportlab
+langgraph
+langchain-core
+# Optional LLM providers for the email cover note (no Python package needed):
+#   Kiro CLI  - install from https://kiro.dev/docs/cli, then `kiro-cli login` or set KIRO_API_KEY
+#   Gemini    - set GEMINI_API_KEY (called over HTTPS with the standard library)

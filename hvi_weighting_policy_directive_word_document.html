@@ -1,0 +1,315 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+  <meta charset="utf-8" />
+  <title>Municipal Policy Directive: HVI Weighting &amp; Slider Selection Framework</title>
+  <!--[if gte mso 9]>
+  <xml>
+    <w:WordDocument>
+      <w:View>Print</w:View>
+      <w:Zoom>100</w:Zoom>
+      <w:DoNotOptimizeForBrowser/>
+    </w:WordDocument>
+  </xml>
+  <![endif]-->
+  <style>
+    @page {
+      size: 8.5in 11in;
+      margin: 0.75in 0.75in 0.75in 0.75in;
+    }
+    body {
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 10.5pt;
+      line-height: 1.45;
+      color: #1f2937;
+    }
+    .header-banner {
+      background-color: #0d121c;
+      color: #f0f6fc;
+      padding: 18px 22px;
+      border-bottom: 4px solid #7ee787;
+      margin-bottom: 16px;
+    }
+    .header-banner h1 {
+      margin: 0 0 6px 0;
+      font-size: 16pt;
+      color: #7ee787;
+      letter-spacing: 0.4px;
+    }
+    .header-banner p {
+      margin: 2px 0;
+      font-size: 9.5pt;
+      color: #d1d5db;
+    }
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 16px;
+      font-size: 9.5pt;
+    }
+    .meta-table td {
+      padding: 5px 8px;
+      border: 1px solid #d1d5db;
+      background-color: #f8fafc;
+    }
+    .meta-label {
+      font-weight: bold;
+      color: #0f172a;
+      width: 18%;
+      background-color: #eef2f6 !important;
+    }
+    h2 {
+      font-size: 13pt;
+      color: #0f172a;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+    h3 {
+      font-size: 11pt;
+      color: #1e3a8a;
+      margin-top: 14px;
+      margin-bottom: 6px;
+    }
+    .formula-box {
+      background-color: #f1f5f9;
+      border-left: 4px solid #2563eb;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-family: Cambria, "Times New Roman", serif;
+      font-size: 11.5pt;
+      text-align: center;
+      color: #0f172a;
+    }
+    .callout-box {
+      background-color: #fefce8;
+      border: 1px solid #fde047;
+      border-left: 4px solid #ca8a04;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 9.5pt;
+    }
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 9pt;
+    }
+    table.data-table th {
+      background-color: #1e293b;
+      color: #ffffff;
+      text-align: left;
+      padding: 7px 8px;
+      border: 1px solid #1e293b;
+      font-weight: bold;
+    }
+    table.data-table td {
+      padding: 7px 8px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+    }
+    table.data-table tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+    ul, ol {
+      margin: 6px 0 10px 0;
+      padding-left: 22px;
+    }
+    li {
+      margin-bottom: 5px;
+    }
+    .footer-note {
+      margin-top: 24px;
+      padding-top: 8px;
+      border-top: 1px solid #cbd5e1;
+      font-size: 8.5pt;
+      color: #64748b;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header-banner">
+    <h1>MUNICIPAL POLICY DIRECTIVE</h1>
+    <p><strong>Heat Vulnerability Index (HVI) Weighting &amp; Slider Selection Framework</strong></p>
+    <p>Standard Operating Policy for the Frankenstein HVI Spatial Decision-Support Platform</p>
+  </div>
+
+  <table class="meta-table">
+    <tr>
+      <td class="meta-label">Policy ID</td>
+      <td>HVI-POL-2026-01</td>
+      <td class="meta-label">Effective Date</td>
+      <td>November 2026</td>
+    </tr>
+    <tr>
+      <td class="meta-label">Applies To</td>
+      <td colspan="3">Office of Emergency Management, Fire &amp; EMS, Department of Health &amp; Social Services, Department of Public Works &amp; Urban Forestry, and Office of Budget &amp; Planning</td>
+    </tr>
+    <tr>
+      <td class="meta-label">System Covered</td>
+      <td colspan="3">Frankenstein HVI Decision-Support Platform (H3 Spatial Grid)</td>
+    </tr>
+  </table>
+
+  <h2>1. Purpose &amp; Mathematical Basis</h2>
+  <p>
+    This policy establishes the standardized criteria, governance guardrails, and operational triggers for configuring the
+    <strong>Policy Weight Sliders</strong> (<strong>Climate Exposure</strong>, <strong>Social Vulnerability (SVI)</strong>,
+    and <strong>Urban Morphology</strong>) within the Frankenstein Heat Vulnerability Index (HVI).
+  </p>
+  <p>
+    Because urban heat risk is multidimensional&mdash;combining physical heat intensity, population sensitivity, and
+    built-environment adaptive deficits&mdash;no single static ranking serves every municipal decision. The platform
+    computes a normalized composite score for each H3 hexagon <i>i</i> using a transparent additive model:
+  </p>
+
+  <div class="formula-box">
+    <i>HVI<sub>i</sub></i> = <i>w<sub>E</sub></i> &middot; <i>E<sub>i</sub></i> + <i>w<sub>S</sub></i> &middot; <i>S<sub>i</sub></i> + <i>w<sub>M</sub></i> &middot; <i>M<sub>i</sub></i>
+    &nbsp;&nbsp;&nbsp;where&nbsp;&nbsp;&nbsp;
+    <i>w<sub>E</sub></i> + <i>w<sub>S</sub></i> + <i>w<sub>M</sub></i> = 1
+  </div>
+
+  <ul>
+    <li><strong><i>E<sub>i</sub></i> (Climate Exposure):</strong> Normalized physical heat load (peak summer temperature, tropical nights).</li>
+    <li><strong><i>S<sub>i</sub></i> (Social Vulnerability):</strong> Normalized demographic and socioeconomic sensitivity (CDC/ATSDR SVI percentile).</li>
+    <li><strong><i>M<sub>i</sub></i> (Urban Morphology Deficit):</strong> Normalized lack of built-environment cooling capacity (tree canopy deficit, impervious surface cover).</li>
+  </ul>
+  <p>
+    Raw slider inputs (0&ndash;100) are automatically normalized to sum to 100%. Changing the weights does
+    <strong>not</strong> alter underlying sensor or Census data; rather, it encodes a deliberate <strong>policy mandate</strong>
+    that determines which neighborhoods move into the top-priority tier and which municipal department assumes lead operational responsibility.
+  </p>
+
+  <h2>2. Pillar Definitions &amp; Selection Criteria</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:16%;">Policy Slider</th>
+        <th style="width:20%;">Underlying Data Signals</th>
+        <th style="width:23%;">Increase Weight When...</th>
+        <th style="width:21%;">Decrease Weight When...</th>
+        <th style="width:20%;">Lead Municipal Agency</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Climate Exposure</strong></td>
+        <td>Peak summer temperatures (deg C), consecutive warm/tropical nights, historical heat load</td>
+        <td>An active heat advisory or heatwave is forecast (0&ndash;72 hr window); life-safety dispatch and mobile cooling placement are the primary goal.</td>
+        <td>Planning multi-year capital investments where structural poverty or lack of shade matters more than single-season weather spikes.</td>
+        <td><strong>Fire &amp; Emergency Mgmt</strong> (Cooling buses, EMS standby, extended center hours)</td>
+      </tr>
+      <tr>
+        <td><strong>Social Vulnerability (SVI)</strong></td>
+        <td>Poverty, elderly/child share, disability, lack of AC/vehicle access, housing burden</td>
+        <td>Allocating public health funding, LIHEAP utility aid, senior wellness checks, or Justice40 / equity-mandated grants.</td>
+        <td>Scoping purely physical engineering retrofits (e.g., municipal street resurfacing schedules) where demographic targeting is handled separately.</td>
+        <td><strong>Health &amp; Social Services</strong> (LIHEAP vouchers, wellness checks, transit passes)</td>
+      </tr>
+      <tr>
+        <td><strong>Urban Morphology</strong></td>
+        <td>Tree canopy deficit (gap to 30% benchmark), impervious asphalt/concrete cover, dark rooftops</td>
+        <td>Allocating 1&ndash;5 year capital budgets for urban forestry, cool-roof mandates, permeable paving, or shade structures.</td>
+        <td>Executing an immediate 72-hour heatwave emergency response (newly planted trees or paving projects cannot reduce heat within days).</td>
+        <td><strong>Public Works &amp; Forestry</strong> (Street trees, cool roofs, bioswales, bus-stop shade)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>3. Operational Basis for Selecting Slider Weights</h2>
+  <p>
+    Planners and agency directors must select slider weights based on <strong>four objective criteria</strong>:
+    (1) <strong>Time Horizon</strong>, (2) <strong>Meteorological Trigger</strong>, (3) <strong>Funding/Grant Mandate</strong>,
+    and (4) <strong>Actionable Intervention Type</strong>.
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:19%;">Policy Regime</th>
+        <th style="width:18%;">Recommended Split<br/>(Climate / SVI / Morph)</th>
+        <th style="width:13%;">Time Horizon</th>
+        <th style="width:23%;">Trigger Condition</th>
+        <th style="width:27%;">Primary Operational Output</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Balanced Baseline</strong></td>
+        <td><strong>34% / 33% / 33%</strong></td>
+        <td>Annual / Pre-Season</td>
+        <td>Default benchmark before any seasonal shift</td>
+        <td>Establishes the neutral baseline rank for <strong>Rank-Shift Delta</strong> auditing across all departments.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Acute Heatwave Response</strong></td>
+        <td><strong>60&ndash;80% / 10&ndash;35% / 5&ndash;15%</strong></td>
+        <td>0&ndash;72 Hours</td>
+        <td>National Weather Service Heat Advisory or Excessive Heat Warning</td>
+        <td>Deploys Fire/EMS standby, mobile cooling buses, and 24-hour cooling centers to the hottest physical zones.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Long-Term Equity Planning</strong></td>
+        <td><strong>10&ndash;20% / 60&ndash;80% / 10&ndash;20%</strong></td>
+        <td>30 Days &ndash; 5 Years</td>
+        <td>Annual public health budgeting, LIHEAP cycles, or equity grant filings</td>
+        <td>Redirects utility aid, medical-baseline outreach, and resilience hubs to high-SVI neighborhoods masked by raw temperature maps.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Capital Cooling &amp; Canopy</strong></td>
+        <td><strong>10&ndash;20% / 10&ndash;25% / 60&ndash;80%</strong></td>
+        <td>1&ndash;5 Years</td>
+        <td>Capital Improvement Plan (CIP) or Urban Forestry grant allocation</td>
+        <td>Targets low-canopy, high-impervious corridors for street-tree planting, cool-roof retrofits, and permeable paving.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>4. Policy Evaluation of Example Configuration (62% / 33% / 5%)</h2>
+  <p>
+    When a planner sets <strong>Climate Exposure = 62%</strong> and <strong>Social Vulnerability (SVI) = 33%</strong>,
+    the remaining <strong>Urban Morphology = 5%</strong> (on a 100% normalized scale) produces a clearly defined
+    operational posture: <strong>Equity-Safeguarded Emergency Heatwave Response</strong>.
+  </p>
+
+  <div class="callout-box">
+    <strong>Normalization Note:</strong> If the sliders are entered as raw values <strong>62 / 33 / 33</strong> in the UI,
+    the platform automatically normalizes them to <strong>48.4% Climate / 25.8% SVI / 25.8% Morphology</strong>,
+    which represents a moderate heat-tilted seasonal readiness posture rather than a strict emergency posture.
+  </div>
+
+  <h3>Basis &amp; Justification for 62% / 33% / 5%</h3>
+  <ul>
+    <li><strong>Why Climate Exposure leads at 62%:</strong> An imminent or active extreme-heat event requires positioning physical cooling assets (mobile buses, EMS units, misting stations) where ambient temperatures and overnight tropical nights are most severe.</li>
+    <li><strong>Why SVI is held at a 33% floor:</strong> Pure temperature targeting (80&ndash;90% Climate) risks overlooking densely populated, lower-income, or elderly neighborhoods that experience severe heat-related illness at slightly lower temperatures due to lack of air conditioning. Holding SVI at one-third ensures high-vulnerability populations remain in the Top 15% dispatch tier.</li>
+    <li><strong>Why Urban Morphology is minimized to 5%:</strong> Tree canopy planting, cool-roof coatings, and permeable asphalt are multi-year capital measures that cannot lower indoor temperatures during a 72-hour heatwave. Retaining a nominal 5% weight acts only as a tie-breaker to flag exposed, shade-starved transit corridors for temporary pop-up shade canopies.</li>
+  </ul>
+
+  <h3>Expected Governance &amp; Budget Impact</h3>
+  <ul>
+    <li><strong>Lead Agencies:</strong> Fire &amp; Emergency Management assumes primary command, with Health &amp; Social Services co-leading on high-SVI hexagons.</li>
+    <li><strong>Budget Skew:</strong> Heavily favors <strong>Year 1 Emergency Ops</strong> (cooling center staffing, EMS standby, emergency LIHEAP shutoff prevention) while deferring <strong>1&ndash;5 Year Capital Equity</strong> outlays to a separate planning run.</li>
+  </ul>
+
+  <h2>5. Governance Guardrails &amp; Audit Protocol</h2>
+  <p>
+    To prevent arbitrary weight manipulation and ensure defensible public resource allocation, all official map runs
+    and exported PDF/CSV briefs must adhere to four rules:
+  </p>
+  <ol>
+    <li><strong>Minimum Equity Floor for Life-Safety Runs:</strong> During any emergency heatwave dispatch, <strong>Social Vulnerability (SVI) must not be set below 15%</strong> unless running a strictly diagnostic climate-only sensitivity check.</li>
+    <li><strong>Mandatory Baseline Delta Check:</strong> Before finalizing a funding allocation or deployment list, planners must toggle <strong>Delta Mode</strong> to inspect which neighborhoods rose or fell relative to the 34/33/33 Balanced baseline and document why those shifts align with the funding mandate.</li>
+    <li><strong>Separation of Operating vs. Capital Runs:</strong> Cities must not use a single emergency weight configuration (e.g., 62/33/5) to allocate 5-year urban forestry or cool-roof capital funds. Capital budgets require a dedicated <strong>Equity Plan</strong> or <strong>Canopy Fix</strong> run.</li>
+    <li><strong>Full Audit Trail on Exports:</strong> Every decision brief submitted to City Council, grant agencies, or department heads must include the exact normalized slider weights (Climate / SVI / Morphology), H3 resolution, and timestamp automatically stamped onto the exported CSV and Mini PDF Action Plan.</li>
+  </ol>
+
+  <div class="footer-note">
+    Document Control: Policy ID HVI-POL-2026-01 &middot; Frankenstein HVI Decision-Support Platform &middot; Effective November 2026
+  </div>
+
+</body>
+</html>

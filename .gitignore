@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.DS_Store
+*.egg-info/
+.cache/
+
+# project runtime output and secrets
+local_app/mail_api/data/
+local_app/data/
+local_app/outbox/
+krio_prep/
+*.zip
+local_app/rag/sources_raw/

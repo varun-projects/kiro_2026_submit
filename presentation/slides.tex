@@ -1,0 +1,475 @@
+% Frankenstein HVI: from heat map to department briefs
+% Build:  cd presentation && python make_figures.py && pdflatex slides.tex   (run pdflatex twice)
+% Narration for every slide: narrative.md
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usetheme{default}
+\usefonttheme{professionalfonts}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\scriptsize\color{gray}\insertframenumber\,/\,\inserttotalframenumber\hspace*{1em}\vspace*{0.6em}}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+
+\definecolor{ink}{HTML}{111827}
+\definecolor{muted}{HTML}{6B7280}
+\definecolor{heat}{HTML}{B91C1C}
+\definecolor{fire}{HTML}{DC2626}
+\definecolor{health}{HTML}{D97706}
+\definecolor{water}{HTML}{16A34A}
+\definecolor{sky}{HTML}{2563EB}
+\definecolor{soft}{HTML}{F3F4F6}
+
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{structure}{fg=heat}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamertemplate{itemize item}{\color{heat}$\bullet$}
+\setbeamertemplate{itemize subitem}{\color{muted}--}
+
+\graphicspath{{figures/}}
+
+\tikzset{
+  box/.style={draw=muted, rounded corners=3pt, fill=soft, align=center, font=\footnotesize, minimum height=8mm, inner sep=4pt},
+  hot/.style={box, draw=heat, fill=heat!8},
+  dept/.style={box, minimum width=24mm},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, draw=muted},
+  note/.style={font=\scriptsize\color{muted}, align=center},
+}
+
+\newcommand{\src}[1]{\par\vfill{\tiny\color{muted}#1}}
+
+\title{Frankenstein HVI}
+\subtitle{From a heat-vulnerability map to a brief on each city department's desk}
+\author{Varun}
+\date{Kiroween 2026 \quad$\cdot$\quad Frankenstein category}
+
+\begin{document}
+
+% ------------------------------------------------------------------ 1
+\begin{frame}
+  \titlepage
+  \centering
+  \includegraphics[width=0.62\textwidth]{fig_weights_compare.png}
+\end{frame}
+
+% ------------------------------------------------------------------ 2
+\begin{frame}{Why heat?}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item Heat is among the deadliest weather hazards, and its deaths are quiet: often older people, alone at home, after hot nights.
+        \item Summer 2003 in Europe: about \textbf{70\,000} excess deaths.
+        \item Summer 2022 in Europe: about \textbf{61\,700} heat-related deaths.
+        \item The harm is \textbf{uneven}. Two streets with the same temperature can have very different outcomes because of who lives there and how the street is built.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \centering
+      \begin{tikzpicture}[font=\footnotesize]
+        \node[hot, minimum width=46mm] (h) {Same heatwave};
+        \node[box, below left=9mm and -8mm of h, minimum width=22mm] (a) {Street A\\shade, AC,\\young residents};
+        \node[box, below right=9mm and -8mm of h, minimum width=22mm, draw=heat] (b) {Street B\\asphalt, no AC,\\older, low income};
+        \draw[arr] (h) -- (a); \draw[arr] (h) -- (b);
+        \node[note, below=2mm of a] {lower risk};
+        \node[note, below=2mm of b, text=heat] {\textbf{higher risk}};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \src{Robine et al., C. R. Biologies 331 (2008) 171--178; Ballester et al., Nature Medicine 29 (2023) 1857--1866.}
+\end{frame}
+
+% ------------------------------------------------------------------ 3
+\begin{frame}{The idea: a Heat Vulnerability Index (HVI)}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      Vulnerability is not just heat. It combines three things (the classic exposure, sensitivity, adaptive-capacity framing used in climate-risk work):
+      \begin{itemize}
+        \item \textcolor{fire}{\textbf{Climate Exposure}}: how hot it gets, how many tropical nights
+        \item \textcolor{health}{\textbf{Social Vulnerability}}: who is exposed (age, income, disability, no car, no AC)
+        \item \textcolor{water}{\textbf{Urban Morphology}}: how badly the place cools down (tree canopy, impervious surface)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \node[box, draw=fire, fill=fire!10, minimum width=40mm] (e) {$E_i$ \; exposure};
+        \node[box, draw=health, fill=health!10, minimum width=40mm, below=3mm of e] (s) {$S_i$ \; sensitivity};
+        \node[box, draw=water, fill=water!10, minimum width=40mm, below=3mm of s] (m) {$M_i$ \; adaptive deficit};
+        \node[hot, minimum width=40mm, below=8mm of m] (hvi) {$\mathrm{HVI}_i = w_E E_i + w_S S_i + w_M M_i$};
+        \draw[arr] (m) -- (hvi);
+        \node[note, below=1mm of hvi] {weights from sliders, normalized to $w_E+w_S+w_M=1$};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ 4
+\begin{frame}{Why ``Frankenstein''}
+  Three data sources that were never meant to meet, stitched onto one grid:
+  \vspace{2mm}
+  \begin{center}
+  \begin{tikzpicture}
+    \node[box, draw=fire, minimum width=36mm] (a) {\textbf{ECMWF ERA5-Land}\\climate reanalysis};
+    \node[box, draw=health, minimum width=36mm, right=6mm of a] (b) {\textbf{Census / SVI}\\CDC/ATSDR (US)\\Eurostat-based proxy (EU)};
+    \node[box, draw=water, minimum width=36mm, right=6mm of b] (c) {\textbf{OpenStreetMap}\\buildings, trees,\\surfaces};
+    \node[hot, minimum width=60mm, below=10mm of b] (g) {\textbf{H3 hexagon grid}\\one score per cell};
+    \draw[arr] (a) -- (g); \draw[arr] (b) -- (g); \draw[arr] (c) -- (g);
+  \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item Different resolutions, formats and boundaries. H3 hexagons give every source the same unit.
+    \item \textbf{H3}: Uber's hierarchical hexagon index. Resolution 8 $\approx 0.74$\,km$^2$, resolution 9 $\approx 0.105$\,km$^2$.
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------ 5
+\begin{frame}{Three layers of one city}
+  \centering
+  \includegraphics[width=\textwidth]{fig_pillars.png}
+  \par\small Paris, H3 resolution 8. The three pillars point at \emph{different} neighbourhoods.
+  \src{Sample data in this project is synthetic, generated with the production schema.}
+\end{frame}
+
+% ------------------------------------------------------------------ 6
+\begin{frame}{Weights are a policy decision}
+  \centering
+  \includegraphics[width=\textwidth]{fig_weights_compare.png}
+  \par\small Same data, three settings of the sliders, three different top-10 lists.
+\end{frame}
+
+% ------------------------------------------------------------------ 7
+\begin{frame}{The weighting policy (HVI-POL-2026-01)}
+  \begin{columns}[T]
+    \begin{column}{0.58\textwidth}
+      \small
+      \begin{tabular}{@{}lll@{}}
+        \toprule
+        Regime & Climate / SVI / Morph & Horizon \\
+        \midrule
+        Balanced baseline & 34 / 33 / 33 & annual \\
+        Acute heatwave & 60--80 / 10--35 / 5--15 & 0--72 h \\
+        Equity planning & 10--20 / 60--80 / 10--20 & 30 d -- 5 y \\
+        Capital canopy & 10--20 / 10--25 / 60--80 & 1--5 y \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      \small\textbf{Guardrails}
+      \begin{enumerate}
+        \item SVI $\geq 15\%$ in emergency runs
+        \item Audit rank change vs 34/33/33
+        \item No emergency weights for capital funds
+        \item Every export shows normalized weights, resolution, timestamp
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+  \vspace{3mm}
+  \small The sliders encode a mandate. Changing them does not change the data; it changes \emph{who gets help first}.
+\end{frame}
+
+% ------------------------------------------------------------------ 8
+\begin{frame}{Auditing a policy shift}
+  \centering
+  \includegraphics[width=0.92\textwidth]{fig_rank_shift.png}
+  \par\small Every brief carries this rank-change column (guardrail 2).
+\end{frame}
+
+% ------------------------------------------------------------------ 9
+\begin{frame}{From score to responsibility: the lead department}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \includegraphics[width=\textwidth]{fig_departments.png}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \small
+      The largest pillar share decides who acts:
+      \begin{itemize}
+        \item \textcolor{fire}{\textbf{Exposure}} $\rightarrow$ Fire \& Emergency\\ cooling buses, EMS standby
+        \item \textcolor{health}{\textbf{Sensitivity}} $\rightarrow$ Health \& Medical\\ wellness checks, utility aid
+        \item \textcolor{water}{\textbf{Morphology}} $\rightarrow$ Water \& Public Works\\ shade, water points, trees
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ 10
+\begin{frame}{The policy changes who is in charge}
+  \centering
+  \includegraphics[width=0.9\textwidth]{fig_routing_bars.png}
+\end{frame}
+
+% ------------------------------------------------------------------ 11
+\begin{frame}{The 3D map}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item One self-contained HTML page: Deck.gl + MapLibre, data embedded, scoring in the browser.
+        \item Hexagon height and colour = HVI. Department icons on the hottest cells.
+        \item Sliders and presets, \textbf{Delta mode} (rank change), Top 15\,\% filter.
+        \item Click a hexagon: pillar shares, local metrics, budget estimate, emergency and long-term playbook.
+        \item Runs in Colab, as a file, or from the local app.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \node[box, minimum width=48mm, minimum height=30mm, fill=ink!90, text=white] (m) {};
+        \node[font=\scriptsize, text=white, anchor=north west] at ($(m.north west)+(1mm,-1mm)$) {sliders};
+        \foreach \x/\h/\c in {0/6/fire,4/9/health,8/5/water,12/11/fire,16/7/health,20/4/water,24/8/fire} {
+          \fill[\c] ($(m.south west)+(10mm+\x*1.0mm,3mm)$) rectangle ++(3mm,\h*1.8mm);
+        }
+        \node[note, below=1mm of m] {3D extruded hexagons (schematic)};
+      \end{tikzpicture}
+      \\[1mm]\scriptsize\color{muted}Screenshot: open \texttt{europe\_edition/hvi\_map\_europe.html}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ 12
+\begin{frame}{Three cities, one schema}
+  \centering
+  \includegraphics[width=\textwidth]{fig_cities.png}
+  \par\small Europe edition: Paris, Madrid, Athens. The US edition: Baltimore and Richmond. Same code, new data files.
+\end{frame}
+
+% ------------------------------------------------------------------ 13
+\begin{frame}{The gap: a map is not an action}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      A planner sees the hotspots. Then what?
+      \begin{itemize}
+        \item The fire chief needs \emph{their} hexagons, not all 127.
+        \item The health commissioner needs SVI and wellness actions.
+        \item Public works needs canopy gaps and costs.
+      \end{itemize}
+      \vspace{2mm}
+      \textbf{New feature:} one PDF brief per department, delivered to that department's mailbox.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \node[hot, minimum width=30mm] (map) {HVI map\\+ sliders};
+        \node[dept, draw=fire, fill=fire!10, right=12mm of map, yshift=11mm] (f) {Fire brief};
+        \node[dept, draw=health, fill=health!10, right=12mm of map] (h) {Medical brief};
+        \node[dept, draw=water, fill=water!10, right=12mm of map, yshift=-11mm] (w) {Water brief};
+        \draw[arr] (map.east) -- (f.west); \draw[arr] (map.east) -- (h.west); \draw[arr] (map.east) -- (w.west);
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ 14
+\begin{frame}{What a department receives}
+  \centering
+  \includegraphics[height=0.72\textheight]{fig_pdf_workflow.png}
+  \par\small Fire brief, Paris, heatwave preset: recipient, normalized weights, \textcolor{heat}{policy warning}, KPIs, priority hexagons with rank change, playbook, sources.
+\end{frame}
+
+% ------------------------------------------------------------------ 15
+\begin{frame}{Each department gets a different brief}
+  \centering
+  \includegraphics[width=0.32\textwidth]{fig_pdf_fire.png}\hfill
+  \includegraphics[width=0.32\textwidth]{fig_pdf_medical.png}\hfill
+  \includegraphics[width=0.32\textwidth]{fig_pdf_water.png}
+  \par\small Fire (cooling, EMS) \quad$\cdot$\quad Medical (wellness checks, utility aid) \quad$\cdot$\quad Water \& Public Works (shade, trees, surfaces)
+\end{frame}
+
+% ------------------------------------------------------------------ 16
+\begin{frame}{Architecture}
+  \centering
+  \begin{tikzpicture}[node distance=6mm]
+    \node[box, minimum width=30mm] (ui) {Browser: 3D map\\\textbf{Send to Officials}};
+    \node[box, right=10mm of ui, minimum width=30mm] (app) {\texttt{app.py}\\localhost:8000};
+    \node[hot, right=10mm of app, minimum width=34mm] (wf) {LangGraph workflow\\\texttt{workflow/}};
+    \node[box, below=10mm of wf, minimum width=34mm] (core) {\texttt{kiro\_core}\\scoring, PDF};
+    \node[box, right=10mm of wf, minimum width=30mm] (mail) {Mock mail API\\localhost:8025};
+    \node[box, below=10mm of mail, minimum width=30mm] (llm) {LLM cover note\\Kiro CLI / Gemini};
+    \node[box, below=10mm of app, minimum width=30mm] (nb) {Colab notebook\\Sections 5, 6};
+    \draw[arr] (ui) -- node[note, above] {JSON} (app);
+    \draw[arr] (app) -- (wf);
+    \draw[arr] (wf) -- (core);
+    \draw[arr] (wf) -- node[note, above] {Bearer} (mail);
+    \draw[arr] (wf.south east) -- (llm.north west);
+    \draw[arr] (nb) -- (core);
+    \node[note, below=1mm of mail] {/fire \; /water \; /medical};
+  \end{tikzpicture}
+  \vspace{2mm}
+  \begin{itemize}\small
+    \item Standard-library servers, all bound to 127.0.0.1. No framework, no build step, no npm.
+    \item The same \texttt{kiro\_core} code scores the map, the notebook and the briefs, so numbers always agree.
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------ 17
+\begin{frame}{The LangGraph workflow}
+  \centering
+  \begin{tikzpicture}[node distance=4mm, font=\scriptsize]
+    \node[box] (p) {parse\\request};
+    \node[box, right=of p] (s) {load \&\\score};
+    \node[box, right=of s] (r) {plan\\routing};
+    \node[dept, draw=fire, fill=fire!8, right=10mm of r, yshift=9mm, minimum width=20mm] (b1) {prepare: fire};
+    \node[dept, draw=health, fill=health!8, right=10mm of r, minimum width=20mm] (b2) {prepare: medical};
+    \node[dept, draw=water, fill=water!8, right=10mm of r, yshift=-9mm, minimum width=20mm] (b3) {prepare: water};
+    \node[hot, right=10mm of b2] (a) {approval\\gate};
+    \node[box, right=10mm of a, yshift=9mm] (d1) {deliver};
+    \node[box, right=10mm of a] (d2) {deliver};
+    \node[box, right=10mm of a, yshift=-9mm] (d3) {deliver};
+    \node[box, right=6mm of d2] (sum) {summary};
+    \draw[arr] (p) -- (s); \draw[arr] (s) -- (r);
+    \foreach \b in {b1,b2,b3} { \draw[arr] (r.east) -- (\b.west); \draw[arr] (\b.east) -- (a.west); }
+    \foreach \d in {d1,d2,d3} { \draw[arr] (a.east) -- (\d.west); \draw[arr] (\d.east) -- (sum.west); }
+    \draw[arr] (d1.north) to[out=60,in=120,looseness=6] node[note, above] {retry 5xx} (d1.north);
+    \node[note, below=12mm of b2] {phase 1: \texttt{Send} fan-out\\brief, PDF, email};
+    \node[note, below=12mm of d2] {phase 2: \texttt{Send} fan-out\\POST, retry, read back};
+  \end{tikzpicture}
+  \vspace{1mm}
+  \begin{itemize}\small
+    \item Parallel per department; one failure does not stop the others.
+    \item \texttt{interrupt} pauses before sending so a person can open the PDFs and approve.
+    \item Delivery: first try + 3 retries on network errors or HTTP 5xx (0.5, 1, 2 s); HTTP 4xx never retried. Confirmed by reading the PDF back.
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------ 18
+\begin{frame}{Mock mail API: one mailbox per department}
+  \begin{columns}[T]
+    \begin{column}{0.56\textwidth}
+      \small
+      \begin{tabular}{@{}ll@{}}
+        \toprule
+        Endpoint & Token \\
+        \midrule
+        \texttt{POST /api/mail/fire} & sender \\
+        \texttt{POST /api/mail/water} & sender \\
+        \texttt{POST /api/mail/medical} & sender \\
+        \texttt{GET /api/mail/<dept>/messages} & that dept only \\
+        \texttt{GET .../messages/<id>/attachments/<pdf>} & that dept only \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \small
+      \begin{itemize}
+        \item \texttt{to} must match the department's mock address, else 400
+        \item Fire's token cannot read Water's mailbox (403)
+        \item PDF only, 5\,MB, 3 attachments, 8\,MB body
+        \item Messages stored on disk, survive restart
+        \item Addresses on \texttt{mock-city.example}: nothing leaves the machine
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ 19
+\begin{frame}{LLM cover notes, without invented numbers}
+  \centering
+  \begin{tikzpicture}[node distance=7mm, font=\footnotesize]
+    \node[box] (f) {facts from code\\dept, city, counts,\\top hexagon, warnings};
+    \node[box, right=of f] (p) {LangChain\\\texttt{ChatPromptTemplate}};
+    \node[hot, right=of p] (l) {provider\\\textbf{Kiro CLI} (default)\\or Gemini};
+    \node[box, right=of l] (g) {grounding check\\every number must\\be in the facts};
+    \node[box, right=of g, draw=water] (n) {cover note};
+    \node[box, below=6mm of g, draw=heat] (t) {fixed template};
+    \draw[arr] (f) -- (p); \draw[arr] (p) -- (l); \draw[arr] (l) -- (g); \draw[arr] (g) -- node[note, above]{ok} (n);
+    \draw[arr] (g) -- node[note, right]{rejected / failed} (t);
+  \end{tikzpicture}
+  \vspace{2mm}
+  \begin{itemize}\small
+    \item The LLM writes \emph{only} the cover note. Tables, scores and costs come from code.
+    \item Kiro: \texttt{kiro-cli chat --no-interactive}, key via environment only, no trusted tools, empty folder.
+    \item Gemini: \texttt{generateContent}, key in a header. \texttt{HVI\_LLM\_PROVIDER = kiro | gemini | none}.
+    \item Each result records \texttt{llm:kiro}, \texttt{llm:gemini} or \texttt{template}.
+  \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------ 20
+\begin{frame}{Built with Kiro}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Spec} \texttt{.kiro/specs/langgraph-city-briefing/}
+      \begin{itemize}\small
+        \item \texttt{requirements.md}: 10 requirements, EARS style
+        \item \texttt{design.md}: graph, state, API, errors
+        \item \texttt{tasks.md}: ticked only when built and tested
+      \end{itemize}
+      \textbf{Steering} \texttt{.kiro/steering/}
+      \begin{itemize}\small
+        \item product, tech, structure, security, HVI policy
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Hooks} \texttt{.kiro/hooks/}
+      \begin{itemize}\small
+        \item security review on save
+        \item code quality review on save
+        \item doc sync on change
+      \end{itemize}
+      \textbf{Kiro at run time}
+      \begin{itemize}\small
+        \item Kiro CLI headless writes the cover notes
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ 21
+\begin{frame}{Evidence}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \small
+      \begin{tabular}{@{}lr@{}}
+        \toprule
+        Test suite & tests \\
+        \midrule
+        Mock mail API & 9 \\
+        LangGraph workflow & 16 \\
+        LLM providers (fakes) & 12 \\
+        \midrule
+        \textbf{Total, all passing} & \textbf{37} \\
+        \bottomrule
+      \end{tabular}
+      \\[2mm]
+      Plus: app HTTP test on both engines, notebook Section 6 run for both notebooks, 9 PDFs read back across 3 cities.
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \small
+      \textbf{A bug the tests found}\\
+      Parallel deliveries stalled on Windows: 3 of 120 requests timed out. Cause: headers and body sent as two TCP writes. Fix: \texttt{TCP\_NODELAY} and one buffered write.\\
+      After: \textbf{0 of 600}, and about twice as fast.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ------------------------------------------------------------------ 22
+\begin{frame}{Honest limits and next steps}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{Limits today}
+      \begin{itemize}\small
+        \item Sample data is synthetic (real schema)
+        \item Budgets are planning estimates in US terms
+        \item Live LLM note not yet run (no login or key here)
+        \item Policy guardrail 3 not enforced
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Next}
+      \begin{itemize}\small
+        \item Load real ERA5-Land, OSM and SVI extracts
+        \item Euro costs and local aid schemes
+        \item Fix the 80/10/10 preset to meet the SVI floor
+        \item Real mail service behind the same client
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{4mm}
+  \centering\large Map $\rightarrow$ responsibility $\rightarrow$ action.
+\end{frame}
+
+\end{document}

@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Doc sync on code change",
+      "trigger": "PostFileSave",
+      "description": "After code is saved, check whether the documentation still matches the behaviour and update it.",
+      "matcher": "\\.(py|ipynb|html)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A source file was just saved. Decide whether the change alters behaviour that the documentation describes: query syntax or presets, delivery modes, officials or addresses, folder layout, commands to run, endpoints or request fields, defaults, requirements, or the policy-rule notes. If it does, update the matching docs so they stay accurate: pass_to_Kiro/IMPLEMENTATION.md (design), local_app/README.md (local app), EXECUTION_INSTRUCTIONS.md (how to run), and the notebook's Section 5 markdown cell if Section 5 changed. Make minimal edits, keep the existing style, and only state what the code now does. If the change does not affect any documented behaviour, say 'Doc sync: nothing to update' in one line and stop. Never edit generated outputs such as sample_outputs, outbox or data folders."
+      }
+    }
+  ]
+}

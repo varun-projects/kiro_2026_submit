@@ -1,0 +1,159 @@
+<!-- Injected into the map page by app.py: "Send to Officials" dialog. Uses the map's own state
+     (activeKey, slide-exp / slide-sens / slide-adap) and posts to /api/send-brief. -->
+<style>
+  #send-modal { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center;
+    background: rgba(0,0,0,0.6); }
+  #send-modal.open { display: flex; }
+  #send-card { width: 420px; max-width: 92vw; background: #0d121c; border: 1px solid rgba(192,132,252,0.5);
+    border-radius: 12px; padding: 16px 18px; box-shadow: 0 16px 48px rgba(0,0,0,0.7); font-size: 13px; }
+  #send-card h3 { margin: 0 0 6px; font-size: 15px; color: #e9d5ff; }
+  #send-card .sub { color: #9ca3af; font-size: 11.5px; margin-bottom: 10px; line-height: 1.4; }
+  #send-card label { display: flex; align-items: center; gap: 8px; margin: 6px 0; cursor: pointer; }
+  #send-card .row { display: flex; gap: 8px; margin-top: 12px; justify-content: flex-end; }
+  #send-card input[type=number] { width: 64px; background: #0d1117; color: #f0f6fc; border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 6px; padding: 4px 6px; }
+  #send-status { margin-top: 10px; font-size: 12px; line-height: 1.5; max-height: 160px; overflow-y: auto; }
+  #send-status .ok { color: #7ee787; } #send-status .err { color: #ff7b72; }
+  #send-status a { color: #58a6ff; }
+</style>
+<div id="send-modal">
+  <div id="send-card">
+    <h3>&#9993; Send brief to city officials</h3>
+    <div class="sub" id="send-summary"></div>
+    <label><input type="checkbox" id="to-fire" checked> Fire &amp; Emergency Mgmt (Chief Dana Whitaker)</label>
+    <label><input type="checkbox" id="to-water" checked> Water &amp; Public Works (Marcus Delgado)</label>
+    <label><input type="checkbox" id="to-medical" checked> Health &amp; Medical (Dr. Priya Raman)</label>
+    <label style="margin-top:10px;">Top hexagons per brief <input type="number" id="send-topn" min="1" max="25" value="10"></label>
+    <label><input type="checkbox" id="send-approval"> Let me review the PDFs and approve before sending (workflow engine)</label>
+    <div id="send-status"></div>
+    <div class="row">
+      <a class="btn" href="/mailbox" target="_blank" style="text-decoration:none;">Open mailboxes</a>
+      <button class="btn" onclick="closeSendModal()">Close</button>
+      <button class="btn btn-pdf" id="send-go" onclick="sendBriefs()">Send</button>
+    </div>
+  </div>
+</div>
+<script>
+  function sendRequestFromMap() {
+    const i = activeKey.lastIndexOf('-');
+    return {
+      city: activeKey.slice(0, i),
+      res: parseInt(activeKey.slice(i + 1), 10),
+      weights: ['slide-exp', 'slide-sens', 'slide-adap'].map(id => parseFloat(document.getElementById(id).value)),
+      top_n: parseInt(document.getElementById('send-topn').value, 10) || 10,
+      to: ['fire', 'water', 'medical'].filter(k => document.getElementById('to-' + k).checked),
+      scenario: 'map sliders'
+    };
+  }
+  function openSendModal() {
+    const r = sendRequestFromMap();
+    document.getElementById('send-summary').textContent =
+      `${DATASETS[activeKey].label} | weights (exposure / SVI / morphology): ${r.weights.join(' / ')} (normalized automatically)`;
+    document.getElementById('send-status').textContent = '';
+    document.getElementById('send-modal').classList.add('open');
+  }
+  function closeSendModal() { document.getElementById('send-modal').classList.remove('open'); }
+  const escHtml = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+  const safeUrl = u => (typeof u === 'string' && /^\/(briefs|files)\//.test(u)) ? escHtml(u) : '#';
+  function renderWarnings(data) {
+    return (data.warnings || []).map(w => `<div class="err">&#9888; ${escHtml(w)}</div>`).join('');
+  }
+  function renderResults(data) {
+    return renderWarnings(data) + (data.results || []).map(r =>
+      `<div class="${String(r.status).startsWith('delivered') ? 'ok' : 'err'}">${String(r.status).startsWith('delivered') ? '&#10003;' : '&#10007;'} ` +
+      `${escHtml(r.dept)} &rarr; ${escHtml(r.to)}<br>` +
+      (r.pdf_url ? `<a href="${safeUrl(r.pdf_url)}" target="_blank">open PDF</a> &middot; ` : '') + `${escHtml(r.status)}` +
+      (r.cover_note ? ` &middot; note: ${escHtml(r.cover_note)}` : '') + `</div>`).join('');
+  }
+  async function postJSON(url, body) {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || res.status);
+    return data;
+  }
+  async function decide(threadId, approve) {
+    const status = document.getElementById('send-status');
+    status.querySelectorAll('button').forEach(b => b.disabled = true);
+    status.insertAdjacentHTML('beforeend', `<div>${approve ? 'Sending ...' : 'Rejecting ...'}</div>`);
+    try {
+      status.innerHTML = renderResults(await postJSON('/api/approve', { thread_id: threadId, approve }));
+    } catch (e) {
+      status.innerHTML = `<span class="err">Failed: ${escHtml(e.message)}</span>`;
+    }
+  }
+  async function sendBriefs() {
+    const status = document.getElementById('send-status');
+    const go = document.getElementById('send-go');
+    const body = sendRequestFromMap();
+    body.approval = document.getElementById('send-approval').checked;
+    if (!body.to.length) { status.innerHTML = '<span class="err">Select at least one official.</span>'; return; }
+    if (body.weights.reduce((a, b) => a + b, 0) <= 0) { status.innerHTML = '<span class="err">Set at least one slider above 0.</span>'; return; }
+    go.disabled = true; status.textContent = body.approval ? 'Building PDFs for review ...' : 'Building PDFs and delivering ...';
+    try {
+      const data = await postJSON('/api/send-brief', body);
+      if (data.waiting_for_approval) {
+        status.innerHTML = renderWarnings(data) + '<div>Review the briefs, then approve or reject. Nothing has been sent yet.</div>' +
+          data.pending.map(p => `<div>&#128196; ${escHtml(p.dept)}: <a href="${safeUrl(p.pdf_url)}" target="_blank">open PDF</a></div>`).join('') +
+          `<div style="margin-top:8px;display:flex;gap:8px;"><button class="btn btn-pdf" id="appr-yes">Approve and send</button>` +
+          `<button class="btn" id="appr-no">Reject</button></div>`;
+        document.getElementById('appr-yes').onclick = () => decide(data.thread_id, true);
+        document.getElementById('appr-no').onclick = () => decide(data.thread_id, false);
+      } else {
+        status.innerHTML = renderResults(data);
+      }
+    } catch (e) {
+      status.innerHTML = `<span class="err">Failed: ${escHtml(e.message)}</span>`;
+    } finally { go.disabled = false; }
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSendModal(); });
+
+  // ---------------------------------------------------------------- EU SOP playbook (RAG, served by /api/playbook)
+  // Replaces the fixed playbook text in the inspector and in the map's own PDF export with actions retrieved from
+  // EU / WHO Europe heat-health SOP passages, each with its source ids. Falls back to the original text if the
+  // request fails.
+  const SOP_CACHE = {};
+  const SOP_PENDING = {};
+  const originalBuildPlaybooks = buildPlaybooks;
+  const originalRenderInspector = renderInspector;
+  function currentWeights() {
+    return ['slide-exp', 'slide-sens', 'slide-adap'].map(id => parseFloat(document.getElementById(id).value));
+  }
+  function sopKey(h3Id) { return `${activeKey}|${currentWeights().join('/')}|${h3Id}`; }
+  function sopItems(actions) {
+    return (actions || []).map(a => `<b>${escHtml(a.label)}:</b> ${escHtml(a.text)} ` +
+      `<span style="color:#9ca3af;">[${escHtml((a.sources || []).join(', '))}]</span>`);
+  }
+  buildPlaybooks = function (c) {
+    const hit = c && SOP_CACHE[sopKey(c.h3)];
+    return hit || originalBuildPlaybooks(c);
+  };
+  async function requestSop(h3Id) {
+    const key = sopKey(h3Id);
+    if (SOP_CACHE[key] || SOP_PENDING[key]) return;
+    SOP_PENDING[key] = true;
+    const i = activeKey.lastIndexOf('-');
+    try {
+      const data = await postJSON('/api/playbook', { city: activeKey.slice(0, i), res: parseInt(activeKey.slice(i + 1), 10),
+                                                     weights: currentWeights(), h3: h3Id });
+      SOP_CACHE[key] = { officials: sopItems(data.sections.officials), residents: sopItems(data.sections.residents),
+                         equity: sopItems(data.sections.longterm), sources: data.sources };
+      if (selectedH3 === h3Id && sopKey(h3Id) === key) {
+        originalRenderInspector(h3Id);
+        const badge = document.getElementById('equity-badge');
+        if (badge) badge.insertAdjacentHTML('beforeend',
+          ` <span style="color:#7ee787;">&middot; actions from EU SOPs: ${escHtml(Object.keys(data.sources).join(', '))}</span>`);
+      }
+    } catch (e) {
+      console.warn('SOP playbook unavailable, using built-in text:', e.message);
+    } finally {
+      delete SOP_PENDING[key];
+    }
+  }
+  let sopTimer = null;
+  renderInspector = function (h3Id) {
+    originalRenderInspector(h3Id);
+    clearTimeout(sopTimer);                       // debounce: slider drags re-render many times per second
+    if (h3Id) sopTimer = setTimeout(() => requestSop(h3Id), 250);
+  };
+  if (typeof selectedH3 !== 'undefined' && selectedH3) requestSop(selectedH3);   // the map opens rank #1 at start
+</script>

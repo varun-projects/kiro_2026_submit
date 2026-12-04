@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Security review on save",
+      "trigger": "PostFileSave",
+      "description": "After a code file is saved, review it for security problems specific to this project (mock mail, local HTTP server, SMTP credentials, untrusted input).",
+      "matcher": "\\.(py|ipynb|html)$",
+      "action": {
+        "type": "agent",
+        "prompt": "A source file was just saved. Do a focused security review of the changed file only (read it first). Check for: hard-coded secrets or SMTP credentials (must come from environment variables or Colab Secrets); unvalidated input at trust boundaries (HTTP request bodies, query strings, file names, JSON fields); path traversal when serving or writing files; shell or command injection; HTML/JS injection (anything inserted into HTML must be escaped); servers bound to anything other than 127.0.0.1; email sent to addresses outside the mock @mock-city.example list; verification switched off (TLS, certificates); unbounded request sizes; sensitive data in logs or PDFs. Report only real findings with file, line and a one-line fix. If there are no findings, say 'Security review: no findings' in one line and stop. Do not edit files unless the user asks."
+      }
+    }
+  ]
+}
