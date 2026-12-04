@@ -25,6 +25,8 @@ $env:BRIEF_ENGINE = "workflow"      # PowerShell (bash: export BRIEF_ENGINE=work
 python app.py                       # mail API on http://127.0.0.1:8025/api/mail
 ```
 
+Hosted demo: the `vercel/` folder deploys to Vercel as-is (Root Directory `vercel`); see [`EXECUTION_INSTRUCTIONS.md`](EXECUTION_INSTRUCTIONS.md#option-a3-hosted-demo-on-vercel).
+
 Move the sliders, click a hexagon to see its playbook, then click **Send to Officials**. Delivered briefs are at http://127.0.0.1:8000/mailbox. The map loads its libraries and tiles from CDNs, so it needs internet access. Full instructions, including Colab: [`EXECUTION_INSTRUCTIONS.md`](EXECUTION_INSTRUCTIONS.md).
 
 ## Features

@@ -1,0 +1,45 @@
+{
+  "_note": "Published European heat-health guidance used for the SOP corpus. Corpus passages are paraphrased summaries written for this project, not quotations. Check the original before operational use.",
+  "WHO-EURO-2011": {
+    "title": "Public health advice on preventing health effects of heat: new and updated information for different audiences",
+    "publisher": "WHO Regional Office for Europe",
+    "year": 2011,
+    "url": "https://www.who.int/europe/publications/i/item/WHO-EURO-2011-2510-42266-58691",
+    "licence": "WHO; see publication for terms"
+  },
+  "WHO-EURO-2008-HHAP": {
+    "title": "Heat-health action plans: guidance",
+    "publisher": "WHO Regional Office for Europe (Matthies F. et al.)",
+    "year": 2008,
+    "url": "https://www.who.int/europe/publications",
+    "licence": "WHO; see publication for terms"
+  },
+  "WHO-EURO-2021": {
+    "title": "Heat and health in the WHO European Region: updated evidence for effective prevention",
+    "publisher": "WHO Regional Office for Europe",
+    "year": 2021,
+    "url": "https://iris.who.int/items/38763d85-377e-486f-b1b7-bb074d6e447d",
+    "licence": "CC BY-NC-SA 3.0 IGO"
+  },
+  "WHO-2026-HHAP": {
+    "title": "Heat-health action plans, second edition (executive summary)",
+    "publisher": "World Health Organization",
+    "year": 2026,
+    "url": "https://www.who.int/docs/librariesprovider2/default-document-library/who-hhap-guidance-exec-summary-eng-2026.pdf",
+    "licence": "WHO; see publication for terms"
+  },
+  "ERC-2021-FA": {
+    "title": "European Resuscitation Council Guidelines 2021: First aid (Zideman D.A. et al., Resuscitation 161:270-290)",
+    "publisher": "European Resuscitation Council",
+    "year": 2021,
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33773828",
+    "licence": "Journal article; cited, not reproduced"
+  },
+  "EU-112": {
+    "title": "112, the single European emergency number",
+    "publisher": "European Commission",
+    "year": 2024,
+    "url": "https://digital-strategy.ec.europa.eu/en/policies/112",
+    "licence": "European Commission website"
+  }
+}

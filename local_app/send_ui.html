@@ -58,12 +58,24 @@
   function renderWarnings(data) {
     return (data.warnings || []).map(w => `<div class="err">&#9888; ${escHtml(w)}</div>`).join('');
   }
+  function pdfBlobUrl(b64) {        // hosted demo: the PDF comes back inline, base64-encoded
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }));
+  }
   function renderResults(data) {
-    return renderWarnings(data) + (data.results || []).map(r =>
-      `<div class="${String(r.status).startsWith('delivered') ? 'ok' : 'err'}">${String(r.status).startsWith('delivered') ? '&#10003;' : '&#10007;'} ` +
-      `${escHtml(r.dept)} &rarr; ${escHtml(r.to)}<br>` +
-      (r.pdf_url ? `<a href="${safeUrl(r.pdf_url)}" target="_blank">open PDF</a> &middot; ` : '') + `${escHtml(r.status)}` +
-      (r.cover_note ? ` &middot; note: ${escHtml(r.cover_note)}` : '') + `</div>`).join('');
+    return renderWarnings(data) + (data.results || []).map(r => {
+      const href = r.pdf_b64 ? pdfBlobUrl(r.pdf_b64) : (r.pdf_url ? safeUrl(r.pdf_url) : '');
+      return `<div class="${String(r.status).startsWith('delivered') ? 'ok' : 'err'}">${String(r.status).startsWith('delivered') ? '&#10003;' : '&#10007;'} ` +
+        `${escHtml(r.dept)} &rarr; ${escHtml(r.to)}<br>` +
+        (href ? `<a href="${href}" target="_blank" rel="noopener">open PDF</a> &middot; ` : '') + `${escHtml(r.status)}` +
+        (r.cover_note ? ` &middot; note: ${escHtml(r.cover_note)}` : '') + `</div>`;
+    }).join('') + (data.hosted ? `<div style="color:#9ca3af;margin-top:6px;">Hosted demo: no review step; mailboxes reset when the server instance is recycled.</div>` : '');
+  }
+  if (window.HVI_HOSTED) {           // hide the review option on the hosted demo (see local_app/hosted.py)
+    const box = document.getElementById('send-approval');
+    if (box) { box.checked = false; box.closest('label').style.display = 'none'; }
   }
   async function postJSON(url, body) {
     const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });

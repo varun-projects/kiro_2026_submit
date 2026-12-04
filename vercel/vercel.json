@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    { "source": "/api/send-brief", "destination": "/api/send_brief" },
+    { "source": "/mailbox", "destination": "/api/mailbox" }
+  ],
+  "functions": {
+    "api/**/*.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{public/**,**/test_*.py}"
+    }
+  }
+}

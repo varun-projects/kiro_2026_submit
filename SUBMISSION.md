@@ -29,8 +29,8 @@ Features:
 
 ## Links
 
-- Code: `[FILL IN: public GitHub URL]` (branch `submission`)
-- Running app: `[FILL IN: URL]`. The app is local-first (`python app.py`); for judges, either host it or point to the Colab notebook with a "Run all" note.
+- Code: https://github.com/varun-projects/kiro_2026_submit (branch `main`)
+- Running app: `[FILL IN: Vercel URL]`. Deploy the `vercel/` folder (Root Directory `vercel`); see `EXECUTION_INSTRUCTIONS.md`, "Option A3". The full feature set (including review before sending and Kiro CLI cover notes) runs locally with `python app.py`.
 - Demo video (under 3 minutes, public on YouTube): `[FILL IN: URL]`. A shot-by-shot script is in `presentation/narrative.md` ("Live demo").
 
 ## How to run

@@ -83,6 +83,20 @@ print(wf.resume("demo", True)["summary"])       # or False to reject
 
 ---
 
+### Option A3: hosted demo on Vercel
+
+The `vercel/` folder is a self-contained Vercel project built from `local_app/` by `local_app/build_vercel.py`: the map as a static page plus Python functions (`/api/playbook`, `/api/send-brief`, `/mailbox`).
+
+1. Rebuild after any change: `cd local_app; python build_vercel.py`. Check it locally: `python test_vercel_build.py` (emulates Vercel routing).
+2. Deploy, either:
+   - **From GitHub:** in Vercel, *Add New Project*, import the repo, set **Root Directory** to `vercel`, framework preset **Other**, then Deploy. Or
+   - **From this machine:** `npm i -g vercel`, then `cd vercel`, `vercel login`, `vercel --prod`.
+3. Optional: in the Vercel project settings, add `HVI_LLM_PROVIDER=gemini` and `GEMINI_API_KEY` for LLM cover notes. Kiro CLI is not available on Vercel, so without this the fixed template is used.
+
+Differences from the local app: no review-before-sending step; PDFs open from the dialog (returned inline); mailboxes and briefs live in the function's `/tmp` and reset when Vercel recycles the instance, so `/mailbox` may show only recent sends.
+
+---
+
 ## 3. Option B: Google Colab notebook
 
 ### Original notebook (Baltimore, Richmond)

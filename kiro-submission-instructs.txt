@@ -46,6 +46,20 @@ Submissions to the Hackathon must meet the following requirements:
 
 
 
+https://youtu.be/q8jwPp8bAyI
+
+
+https://youtu.be/q8jwPp8bAyI
+
+
+https://youtu.be/q8jwPp8bAyI
+
+
+https://youtu.be/q8jwPp8bAyI
+
+https://www.youtube.com/watch?v=q8jwPp8bAyI
+
+
 Select your category and any Bonus Prizes you want to be considered for. See below for Bonus Prize individual requirements. 
 
 must contain the /.kiro directory at the root of the project to show usage of specs, hooks, and steering. Do NOT add the /.kiro directory or sub-folders to your .gitignore, as this could disqualify your submission.

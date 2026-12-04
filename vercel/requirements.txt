@@ -1,0 +1,4 @@
+h3>=4
+reportlab
+langgraph
+langchain-core

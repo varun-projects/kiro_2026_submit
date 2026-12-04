@@ -1,0 +1,61 @@
+{
+  "cities": {
+    "paris": {
+      "slug": "paris",
+      "label": "Paris, FR",
+      "bbox": [
+        2.224,
+        48.815,
+        2.47,
+        48.902
+      ],
+      "timezone": "Europe/Paris",
+      "resolutions": [
+        8,
+        9
+      ],
+      "cells": {
+        "8": 127,
+        "9": 271
+      },
+      "generated_utc": "2026-12-03T04:22:56Z"
+    },
+    "madrid": {
+      "slug": "madrid",
+      "label": "Madrid, ES",
+      "bbox": [
+        -3.834,
+        40.312,
+        -3.556,
+        40.512
+      ],
+      "timezone": "Europe/Madrid",
+      "resolutions": [
+        8
+      ],
+      "cells": {
+        "8": 127
+      },
+      "generated_utc": "2026-12-03T04:22:56Z"
+    },
+    "athens": {
+      "slug": "athens",
+      "label": "Athens, GR",
+      "bbox": [
+        23.64,
+        37.9,
+        23.83,
+        38.06
+      ],
+      "timezone": "Europe/Athens",
+      "resolutions": [
+        8
+      ],
+      "cells": {
+        "8": 127
+      },
+      "generated_utc": "2026-12-03T04:22:56Z"
+    }
+  },
+  "generated_utc": "2026-12-03T04:22:56Z"
+}
